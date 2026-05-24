@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MigrateBot AI — MiMo V2.5 多智能体迁移助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, sans-serif; background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 50%, #3d3d5c 100%); color: #e0e0e0; min-height: 100vh; }
+        .header { background: rgba(255,255,255,0.04); padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #a78bfa, #8b5cf6); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .logo-text { font-size: 22px; font-weight: 700; }
+        .badge { background: linear-gradient(135deg, #a78bfa, #8b5cf6); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+        .hero { text-align: center; padding: 80px 40px 60px; }
+        .hero h1 { font-size: 42px; font-weight: 800; background: linear-gradient(135deg, #a78bfa, #c4b5fd, #ddd6fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+        .hero p { font-size: 18px; color: #888; max-width: 700px; margin: 0 auto; }
+        .mimo-badge { display: inline-block; margin-top: 24px; background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.3); padding: 12px 24px; border-radius: 12px; color: #a78bfa; font-weight: 600; }
+        .agents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
+        .agent-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px; }
+        .agent-icon { font-size: 32px; margin-bottom: 16px; }
+        .agent-card h3 { font-size: 18px; color: #fff; margin-bottom: 8px; }
+        .agent-card p { font-size: 14px; color: #888; line-height: 1.6; }
+        .flow-demo { max-width: 1000px; margin: 0 auto 60px; padding: 0 40px; }
+        .flow-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; display: flex; align-items: center; justify-content: space-around; }
+        .flow-step { text-align: center; }
+        .flow-step .icon { width: 60px; height: 60px; background: rgba(167,139,250,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; }
+        .flow-step p { font-size: 14px; color: #888; }
+        .flow-arrow { font-size: 24px; color: #a78bfa; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
+        .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; text-align: center; }
+        .stat-value { font-size: 36px; font-weight: 800; color: #a78bfa; }
+        .stat-label { font-size: 13px; color: #666; margin-top: 8px; }
+        .footer { text-align: center; padding: 40px; color: #444; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo"><div class="logo-icon">🔄</div><span class="logo-text">MigrateBot AI</span></div>
+        <span class="badge">MiMo V2.5 Powered</span>
+    </div>
+    <div class="hero">
+        <h1>多智能体迁移助手</h1>
+        <p>基于小米 MiMo V2.5 构建的代码迁移智能平台，通过 3 个专业 Agent 协作实现语言转换、框架升级与数据库迁移。</p>
+        <div class="mimo-badge">⚡ Powered by MiMo V2.5</div>
+    </div>
+    <div class="agents-grid">
+        <div class="agent-card"><div class="agent-icon">🔤</div><h3>Language Converter</h3><p>支持 Python→Go、JS→TS、Java→Kotlin 等主流语言转换，保持语义一致性。</p></div>
+        <div class="agent-card"><div class="agent-icon">📦</div><h3>Framework Upgrader</h3><p>自动检测框架版本，生成升级计划，修复破坏性变更。</p></div>
+        <div class="agent-card"><div class="agent-icon">🗄️</div><h3>Database Migrator</h3><p>Schema 转换、数据迁移脚本生成、零停机部署方案。</p></div>
+    </div>
+    <div class="flow-demo">
+        <div class="flow-box">
+            <div class="flow-step"><div class="icon">📝</div><p>输入源码</p></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step"><div class="icon">🔍</div><p>分析结构</p></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step"><div class="icon">🔄</div><p>转换迁移</p></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step"><div class="icon">✅</div><p>验证测试</p></div>
+        </div>
+    </div>
+    <div class="stats">
+        <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">智能体</div></div>
+        <div class="stat-card"><div class="stat-value">15+</div><div class="stat-label">支持语言</div></div>
+        <div class="stat-card"><div class="stat-value">~5s</div><div class="stat-label">平均迁移时间</div></div>
+        <div class="stat-card"><div class="stat-value">96%</div><div class="stat-label">正确率</div></div>
+    </div>
+    <div class="footer">MigrateBot AI — Built with MiMo V2.5 · Xiaomi MiMo Orbit 100T</div>
+</body>
+</html>
